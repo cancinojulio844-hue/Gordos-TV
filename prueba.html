@@ -287,12 +287,15 @@ function parseM3U(text, live) {
       while ((m = re.exec(line))) at[m[1].toLowerCase()] = m[2].trim();
       const name = (line.match(/^#EXTINF:[^,"]*(?:"[^"]*"[^,"]*)*,(.*)$/i) || [])[1];
       cur = { n: (name || at['tvg-name'] || '').trim(), g: at['group-title'] || '', img: at['tvg-logo'] || '', id: at['tvg-id'] };
-    } else if (/^#EXTGRP:/i.test(line)) { if (cur && !cur.g) cur.g = line.slice(8).trim(); }
+    } else if (/^#EXTVLCOPT:http-(referrer|user-agent)/i.test(line)) { if (cur) cur.bad = true; }
+    else if (/^#EXTGRP:/i.test(line)) { if (cur && !cur.g) cur.g = line.slice(8).trim(); }
     else if (line && line[0] !== '#') {
       if (/^https?:\/\//i.test(line) && !(cur && OUT.has(cur.id))) {
         const c = cur || { n: '', g: '', img: '' }, sec = live ? null : MENU.find(s => plain(s) === plain(c.g));
         const x = { s: sec || 'TV', n: c.n || 'Canal ' + (out.length + 1), u: location.protocol === 'https:' ? line.replace(/^http:/i, 'https:') : line };
         if (!sec) x.d = category(c.g);
+        if (c.id) x.id = c.id;
+        if (c.bad || x.u !== line) x.bad = true; /* un navegador casi seguro no puede abrirlo: primero las reservas */
         if (/^https?:\/\//i.test(c.img)) x.img = c.img;
         out.push(x);
       }
@@ -313,6 +316,37 @@ async function loadList() {
     } catch (e) { listFail++; return []; }
   }));
   list = uniq([].concat(...parts)); chans = list.filter(x => x.s === 'TV');
+}
+
+/* ---------- enlaces de reserva ----------
+   iptv-org publica aparte todos los enlaces de cada canal. Se bajan sin frenar el arranque;
+   si no llegan, la app funciona igual con el enlace de la lista. */
+const ALTS = 'https://iptv-org.github.io/api/streams.json';
+let alts = new Map(), altsReady = Promise.resolve();
+let good = store.get('enlaces', {}); /* canal -> reserva que funciono en este aparato */
+async function loadAlts() {
+  try {
+    const ids = new Set(chans.map(x => x.id).filter(Boolean)); if (!ids.size) return;
+    const r = await Promise.race([fetch(ALTS), new Promise((_, no) => setTimeout(no, 15000))]);
+    if (!r.ok) return;
+    const m = new Map();
+    (await r.json()).forEach(a => {
+      const id = a.channel + (a.feed ? '@' + a.feed : '');
+      if (!ids.has(id) || a.referrer || a.user_agent || !(location.protocol === 'https:' ? /^https:/i : /^https?:/i).test(a.url)) return;
+      if (!m.has(id)) m.set(id, []);
+      m.get(id).push(a.url);
+    });
+    alts = m;
+  } catch (e) {}
+}
+function linksOf(x) {
+  const more = (x.id && alts.get(x.id)) || [], a = x.bad ? more.concat(x.u) : [x.u].concat(more), g = x.id && good[x.id];
+  return Array.from(new Set(g ? [g].concat(a) : a));
+}
+function works(x, u) {
+  if (!x.id || (good[x.id] || linksOf(x)[0]) === u) return;
+  if (u === x.u && !x.bad) delete good[x.id]; else good[x.id] = u;
+  store.set('enlaces', good);
 }
 
 /* ---------- reproductor ---------- */
@@ -352,27 +386,44 @@ function play(item) {
     $('app').insertBefore(el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1', title: item.n, allow: 'autoplay; fullscreen; encrypted-media', referrerPolicy: 'strict-origin-when-cross-origin' }), bar);
     return;
   }
-  say('Cargando...'); slow = setTimeout(fail, 20000);
-  video.onplaying = () => { if (now === item) { clearTimeout(slow); say(''); seen(item); } };
-  let again = 0;
-  video.onerror = () => {
-    if (!video.hasAttribute('src') || now !== item) return;
-    if (again++ < 2) setTimeout(() => { if (now === item) { video.src = item.u; start(); } }, 2000); else fail(); /* un rechazo pasajero se reintenta solo */
+  const tv = item.s === 'TV', tried = new Set();
+  let turn = 0;
+  const next = () => {
+    if (now !== item) return;
+    clearTimeout(slow);
+    const u = tv ? linksOf(item).find(l => !tried.has(l)) : tried.size ? null : item.u, mine = ++turn;
+    if (hls) { hls.destroy(); hls = null; }
+    if (video.hasAttribute('src')) { video.removeAttribute('src'); video.load(); }
+    if (!u) { fail(); return; }
+    say(tried.size ? 'Probando otro enlace...' : 'Cargando...'); tried.add(u);
+    open(u, () => now === item && turn === mine);
   };
-  const isHls = /\.m3u8(\?|$)/i.test(item.u) || (item.s === 'TV' && !/\.(mp4|webm|ogv|mp3|aac)(\?|$)/i.test(item.u));
-  if (isHls && window.Hls && Hls.isSupported()) {
-    let tries = 0;
-    hls = new Hls({ maxBufferLength: 20 });
-    hls.on(Hls.Events.MANIFEST_PARSED, start);
-    hls.on(Hls.Events.ERROR, (_, d) => {
-      if (!d.fatal || now !== item) return;
-      if (d.type === Hls.ErrorTypes.MEDIA_ERROR && tries++ < 2) hls.recoverMediaError();
-      else if (d.type === Hls.ErrorTypes.NETWORK_ERROR && !video.currentTime && video.canPlayType('application/vnd.apple.mpegurl')) {
-        hls.destroy(); hls = null; video.src = item.u; start();
-      } else fail();
-    });
-    hls.loadSource(item.u); hls.attachMedia(video);
-  } else { video.src = item.u; start(); }
+  /* on: este intento sigue siendo el actual. Asi un aviso tardio de un enlace viejo no molesta al nuevo */
+  const open = (u, on) => {
+    const lost = () => { if (!on()) return; clearTimeout(slow); turn++; if (tv) altsReady.then(next); else fail(); };
+    slow = setTimeout(lost, tv ? 10000 : 20000);
+    video.onplaying = () => { if (on()) { clearTimeout(slow); say(''); seen(item); if (tv) works(item, u); } };
+    let again = 0;
+    video.onerror = () => {
+      if (!video.hasAttribute('src') || !on()) return;
+      if (again++ < (tv ? 1 : 2)) setTimeout(() => { if (on()) { video.src = u; start(); } }, 2000); else lost(); /* un rechazo pasajero se reintenta solo */
+    };
+    const isHls = /\.m3u8(\?|$)/i.test(u) || (tv && !/\.(mp4|webm|ogv|mp3|aac)(\?|$)/i.test(u));
+    if (isHls && window.Hls && Hls.isSupported()) {
+      let tries = 0;
+      hls = new Hls({ maxBufferLength: 20 });
+      hls.on(Hls.Events.MANIFEST_PARSED, start);
+      hls.on(Hls.Events.ERROR, (_, d) => {
+        if (!d.fatal || !on()) return;
+        if (d.type === Hls.ErrorTypes.MEDIA_ERROR && tries++ < 2) hls.recoverMediaError();
+        else if (d.type === Hls.ErrorTypes.NETWORK_ERROR && !video.currentTime && video.canPlayType('application/vnd.apple.mpegurl')) {
+          hls.destroy(); hls = null; video.src = u; start();
+        } else lost();
+      });
+      hls.loadSource(u); hls.attachMedia(video);
+    } else { video.src = u; start(); }
+  };
+  next();
 }
 
 /* ---------- TV en vivo ---------- */
@@ -696,6 +747,7 @@ addEventListener('DOMContentLoaded', async () => {
   history.replaceState({ d: 0, r: 'tv', z: 0 }, '');
   say('Cargando...'); await loadList(); say('');
   ch = Math.max(0, chans.findIndex(x => x.u === store.get('chan')));
+  altsReady = loadAlts();
   show('tv', 0);
 });
 </script>
