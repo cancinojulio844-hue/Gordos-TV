@@ -12,29 +12,31 @@
 <script id="canales" type="text/plain">
 #EXTM3U
 
-#EXTINF:-1 tvg-logo="" group-title="Noticias en español",DW Español
-https://iptv-org.github.io/iptv/index.m3u
+#EXTINF:-1,Lista mundial: solo canales en español
+https://iptv-org.github.io/iptv/languages/spa.m3u
 
+#EXTINF:-1,Lista mundial: solo canales en inglés
+https://iptv-org.github.io/iptv/languages/eng.m3u
 
-#EXTINF:-1 tvg-logo="" group-title="Noticias en español",France 24 Español
+#EXTINF:-1 tvg-logo="" group-title="Noticias",France 24 Español
 https://live.france24.com/hls/live/2037220/F24_ES_HI_HLS/master_5000.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="Noticias en inglés",Al Jazeera English
+#EXTINF:-1 tvg-logo="" group-title="Noticias",Al Jazeera English
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="Noticias en inglés",DW English
+#EXTINF:-1 tvg-logo="" group-title="Noticias",DW English
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="Noticias y cultura en inglés",NHK World Japan
+#EXTINF:-1 tvg-logo="" group-title="Noticias",NHK World Japan
 https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="Cultura de Corea en inglés",Arirang
+#EXTINF:-1 tvg-logo="" group-title="Cultura y documentales",Arirang
 https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="Noticias en inglés",TRT World
+#EXTINF:-1 tvg-logo="" group-title="Noticias",TRT World
 https://tv-trtworld.medya.trt.com.tr/master.m3u8
 
-#EXTINF:-1 tvg-logo="" group-title="Economía en inglés",Bloomberg
+#EXTINF:-1 tvg-logo="" group-title="Economía",Bloomberg
 https://www.bloomberg.com/media-manifest/streams/us.m3u8
 </script>
 <!-- ================= FIN DE TU LISTA, NO TOQUES LO DE ABAJO ================= -->
@@ -191,6 +193,43 @@ h2{font-size:1.6rem;margin:1.6rem 0 .6rem}
   <div id="num" hidden></div>
   <div id="mute" hidden>Pulsa una tecla para activar el sonido</div>
 </div>
+<!-- CANALES QUITADOS: su idioma principal no es español ni inglés, aunque la lista los incluya. Uno por palabra (tvg-id) -->
+<script id="quitados" type="text/plain">
+100AutoMotoTV.bg@SD 111TV.it@SD 24HorasCatalunya.es@SD 316Channel.sa@SD 3HD.th@SD 4KidsTV.dz@SD A1.ru@SD ABPNews.in@SD AL24News.dz@SD
+ANIMALKINGDOM.de@SD APunt.es@SD AcheloosTV.gr@SD AfaqTV.iq@SD AfghanistanInternational.uk@SD Afrique54TV.cm@SD AjmanTV.ae@SD AkaalChannel.uk@SD
+AlbUKTV.uk@SD AlloCine.cm@SD AlmagdTVMiddleEast.us@SD AlmagdTVNorthAmerica.us@SD AngelTV.in@IndoChina AngelTV.in@Indonesia
+AnimationVideoPhotoWebTV.fr@HD AnimaxAsia.sg@India Antena3Constanta.ro@SD AntenaPlayEvents.ro@SD ApnaChannel.pk@SD ArubaTVPlus.aw@SD AsiaTV.lk@HD
+AtomicTV.ro@SD BTBInfo.pl@SD BTLTV.nl@SD Belarus24.by@HD Belarus24.by@SD BeritaRTM.my@SD BharatExpress.in@SD BoxHits.vn@SD CBeebiesAsia.uk@Vietnam
+CCTV4America.cn@SD CCTV4Asia.cn@SD CCTV4Europe.cn@SD CGTNGlobalBiz.cn@SD CLTV36.ph@SD CRTV.cm@SD Canal4Catalunya.es@SD Canal4Mallorca.es@SD
+CartoonNetworkAsia.sg@Thailand CartoonNetworkAsia.sg@Vietnam Channel8.iq@SD ChannelS.bd@SD ChannelS.uk@SD ChannelU.sg@SD Chefiro.ro@HD
+ChinaTravel.cn@SD ChinaenVivo.cn@SD CinemaOneGlobal.ph@SD CinemaWorld.my@Vietnam CinemaxAsia.sg@Taiwan CinemaxAsia.sg@Vietnam City41.pk@SD
+CoolFM989.aw@SD DDAssam.in@SD DDMizoram.in@SD DDSports.in@HD DDUrdu.in@SD DHA.tr@SD DLTV1.th@SD DLTV10.th@SD DLTV11.th@SD DLTV12.th@SD DLTV13.th@SD
+DLTV14.th@SD DLTV15.th@SD DLTV2.th@SD DLTV3.th@SD DLTV4.th@SD DLTV5.th@SD DLTV6.th@SD DLTV7.th@SD DLTV8.th@SD DLTV9.th@SD DMAX.it@HD DMAX.it@SD
+DaVinciAsia.de@Vietnam DijlahTV.iq@SD DiscoveringChina.cn@SD DisneyChannel.bg@SD DisneyChannel.fr@SD DisneyChannel.jp@SD DrPalTV.sa@SD
+DunyaNewsUK.uk@SD EBS.us@HD EETTV.ca@SD ERiTV1.er@SD ETBEvents1.es@SD EnergiaTV.bq@SD FBTV.tr@SD FX.tr@HD FlowersTVUSA.us@SD ForYouTV.cm@SD GTV.gh@SD
+GaliciaTVAmerica.es@SD Giallo.it@SD GodStandsTV.pk@Main GraceNetwork.pk@SD HGTV.it@SD HMTV.ng@SD HSTV.in@SD HalaLondon.uk@SD HeartRadioAruba.aw@SD
+HongKongInternationalBusinessChannel.hk@SD HypeRadioTV.cw@SD HypeVisualRadio.nl@SD INCRadio.ph@SD InvestigationDiscovery.hu@SD IqraaAfricaEurope.sa@SD
+IqraaQuran.sa@SD IranPress.ir@SD Iris.it@HD Iris.it@SD IuniorTV.it@SD JTBSClassic.in@Main JimJam.hu@SD JooMusic.pk@SD KBSV231.us@SD KBSWorld.kr@SD
+KIIOLD101.us@HD KIIOLD104.us@SD KanalDDrama.tr@SD KantipurTV.np@HD KaraokeChannel.il@SD KidsZone.pk@SD KozoomTV.fr@SD La2Catalunya.es@SD
+LeMondeen24h.cd@SD Live99FM.bq@SD LotusTV.mo@SD MBC2.ae@SD MBC3USA.us@SD MBCAmerica.us@SD MBCMax.sa@SD MEntertainmentChannel.mm@SD MMATVcom.ru@SD
+MTA1World.uk@SD MTA2Europe.uk@SD MTA6Asia.uk@SD MTA7Asia.uk@SD MTV.jp@SD MaanTV.ps@SD MasterChefsAcademyTV.uk@HD MinikaGo.tr@SD Minimax.ro@SD
+Moji.id@SD MontrealGreekTV.ca@SD MoviesAction.sa@SD MoviesThriller.sa@SD Munnaaru.mv@SD MusicBox.vn@SD MuzzOne.kz@SD MyZenTV.fr@SD NHKWorldJapan.jp@HD
+NHKWorldJapan.jp@SD NTDTV.us@East NTDTV.us@West NTDTVCanada.us@East NTDTVCanada.us@West NVKSakha.ru@SD NationalGeographic.bg@SD
+NationalGeographic.ro@SD News18AssamNorthEast.in@SD NickComedyCentralPlus1.de@SD NickJr.it@SD NickJrArabia.ae@SD Nickelodeon.de@SD Nickelodeon.nl@HD
+Nickelodeon.nl@SD NickelodeonArabia.ae@SD NickelodeonAsia.sg@Indonesia NicktoonsArabia.ae@SD NoorTV.uk@SD NosPais.cw@SD Nove.it@SD OTV.lb@SD
+OgunStateTV.ng@SD Okey.my@SD Okhotairybalka.ru@SD OmideIranTV.us@SD One31.th@SD OnePiece.us@LatAm PROTV.ro@HD PROTVInternational.ro@SD PSMNews.mv@SD
+PamirTV.ca@SD PersianaLatino.fr@SD PolsatJimJam.pl@SD Power1017FM.aw@SD PrudentMedia.in@SD Public4KTV.np@HD Pulse95Radio.ae@SD RASDTV.eh@SD
+RTBGo.bn@SD RTBSukmaindera.bn@SD RTGTV.ru@SD RTHKTV32.hk@SD RTHKTV33.hk@SD RTNBTV.bi@SD RTNChicago.us@SD RaajjeTV.mv@SD RadaTV.ua@SD RadioFxNet.ro@HD
+RadioStaddenHaag.nl@SD RadioTelePuissance.us@SD Rararadio.nl@SD RomanticFM.ro@SD S4C.uk@SD SRFinfo.ch@SD SSBCTV.ss@SD SansadTV1.in@HD SansadTV2.in@HD
+SansadTV2.in@SD SaudiThaqafiyaTV.sa@SD SciFi.rs@SD SharjahSports.ae@SD SilkWay.kz@SD SmartRadio.ro@SD SmashTV.mt@SD SorozatPlus.hu@SD Sport.kg@SD
+StarChannel.bg@SD StarSportsKhel.in@SD StarVijay.in@UK StoryChannelTV.ma@SD TCMCinema.fr@SD TEFEivissaiFormentera.es@SD TELE5.de@SD TFX.fr@SD
+TG4.ie@SD TLC.hu@SD TNN16.th@SD TRTBelgesel.tr@SD TV1.my@SD TV2.dz@SD TV2.my@SD TV5MondeLatinAmerica.fr@SD TV5MondePacific.fr@SD TVAlmassora.es@SD
+TVCARiB.sx@SD TVCARiBCinema.sx@SD TVCARiBGospel.sx@SD TVCARiBKidsTeens.sx@SD TVM.mt@SD TVMaldives.mv@SD TVPaiEterno.br@SD TVPeru.pe@SD
+TVTodayJanakpur.np@SD TVfromtheDanishParliament.dk@SD TeleBoston.us@SD TeleHaiti.ht@SD TelePam.us@SD Telearuba.aw@SD Telepace2.it@SD Telepace4.it@SD
+TheFilipinoChannel.ph@APACEMEA Thrill.hk@SD TraceUrban.fr@HD TraceUrban.fr@SD TravelPlusAdventure.ru@HD TravelPlusAdventure.ru@SD Turkmenistan.tm@SD
+TwojaTV.pl@SD VAMTV.cw@SD VIPTV.aw@SD VTV1.vn@HD VaticanMedia.va@SD Viasat2.hu@SD Viasat3.hu@SD Viasat6.hu@SD ViasatKino.ua@SD ViasatKinoAction.ua@SD
+ViasatKinoComedy.ua@SD VideolandSports.tw@SD ZainabiaChannel.in@SD aurLifeHD.pk@SD zenith.fr@HD
+</script>
 <script id="codigo">
 'use strict';
 /* Escrito sin funciones muy nuevas de JavaScript para que abra en navegadores de TV antiguos */
@@ -209,6 +248,7 @@ const store = {
 };
 const MENU = ['Películas', 'Series', 'Anime'];
 const BASE = JSON.parse($('catalogo').textContent);
+const OUT = new Set($('quitados').textContent.split(/\s+/).filter(Boolean));
 const video = $('v'), bar = $('bar'), ui = $('ui');
 let list = [], chans = [], listFail = 0, favs = store.get('favs', []), hist = store.get('hist', []), histT = 0, histFor = null;
 const uniq = a => { const seen = new Set(); return a.filter(x => !seen.has(x.u) && seen.add(x.u)); };
@@ -216,8 +256,29 @@ const all = () => uniq(list.concat(BASE));
 const find = u => all().find(x => x.u === u);
 const time = () => new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' });
 
+/* ---------- categorias ----------
+   Las listas traen grupos como "Animation;Kids". Cada canal queda en una sola categoria:
+   la primera de esta tabla que coincida (lo especifico va antes que lo general).
+   CATS da el orden en que se ven en el menu. */
+const RULES = [
+  ['Infantil', 'kids animation'], ['Deportes', 'sports'], ['Religión', 'religious'], ['Economía', 'business'],
+  ['Noticias', 'news weather'], ['Gobierno', 'legislative'], ['Música', 'music'], ['Compras', 'shop'],
+  ['Cine y series', 'movies series classic'], ['Cultura y documentales', 'documentary science education culture'],
+  ['Estilo de vida', 'lifestyle cooking travel outdoor auto relax woman'],
+  ['Entretenimiento', 'entertainment comedy family interactive'], ['General', 'general public'], ['Otros', 'undefined']
+].map(r => [r[0], r[1].split(' ')]);
+const CATS = ['Noticias', 'Deportes', 'Cine y series', 'Entretenimiento', 'Infantil', 'Música', 'Cultura y documentales', 'Estilo de vida', 'Economía', 'General', 'Religión', 'Gobierno', 'Compras'];
+function category(g) {
+  const parts = g.split(';').map(t => t.trim()).filter(Boolean), low = parts.map(plain);
+  const hit = RULES.find(r => r[1].some(w => low.includes(w)));
+  return hit ? hit[0] : parts[0] || 'Otros'; /* un grupo escrito por ti se respeta tal cual */
+}
+/* categorias conocidas en su orden, despues las tuyas y "Otros" al final */
+const catRank = c => { const i = CATS.indexOf(c); return c === 'Otros' ? 999 : i < 0 ? 500 : i; };
+
 /* ---------- lista M3U ---------- */
-function parseM3U(text) {
+/* live: la lista es solo de canales en vivo, asi que nada va a Peliculas, Series o Anime */
+function parseM3U(text, live) {
   const out = []; let cur = null;
   text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(raw => {
     const line = raw.trim();
@@ -225,13 +286,13 @@ function parseM3U(text) {
       const at = {}, re = /([\w-]+)="([^"]*)"/g; let m;
       while ((m = re.exec(line))) at[m[1].toLowerCase()] = m[2].trim();
       const name = (line.match(/^#EXTINF:[^,"]*(?:"[^"]*"[^,"]*)*,(.*)$/i) || [])[1];
-      cur = { n: (name || at['tvg-name'] || '').trim(), g: at['group-title'] || '', img: at['tvg-logo'] || '' };
+      cur = { n: (name || at['tvg-name'] || '').trim(), g: at['group-title'] || '', img: at['tvg-logo'] || '', id: at['tvg-id'] };
     } else if (/^#EXTGRP:/i.test(line)) { if (cur && !cur.g) cur.g = line.slice(8).trim(); }
     else if (line && line[0] !== '#') {
-      if (/^https?:\/\//i.test(line)) {
-        const c = cur || { n: '', g: '', img: '' }, sec = MENU.find(s => plain(s) === plain(c.g));
+      if (/^https?:\/\//i.test(line) && !(cur && OUT.has(cur.id))) {
+        const c = cur || { n: '', g: '', img: '' }, sec = live ? null : MENU.find(s => plain(s) === plain(c.g));
         const x = { s: sec || 'TV', n: c.n || 'Canal ' + (out.length + 1), u: location.protocol === 'https:' ? line.replace(/^http:/i, 'https:') : line };
-        if (!sec && c.g) x.d = c.g;
+        if (!sec) x.d = category(c.g);
         if (/^https?:\/\//i.test(c.img)) x.img = c.img;
         out.push(x);
       }
@@ -248,7 +309,7 @@ async function loadList() {
     try {
       const r = await Promise.race([fetch(x.u), new Promise((_, no) => setTimeout(no, 10000))]);
       if (!r.ok) throw 0;
-      return parseM3U(await r.text());
+      return parseM3U(await r.text(), /iptv-org/.test(x.u));
     } catch (e) { listFail++; return []; }
   }));
   list = uniq([].concat(...parts)); chans = list.filter(x => x.s === 'TV');
@@ -405,7 +466,7 @@ function keyboard(changed) {
 let panelKey = null, panelBox = null, group = 'Todos';
 function viewChannels(home) {
   const finding = zone === 2;
-  const groups = ['Todos', 'Favoritos'].concat(Array.from(new Set(chans.map(x => x.d).filter(Boolean))));
+  const groups = ['Todos', 'Favoritos'].concat(Array.from(new Set(chans.map(x => x.d).filter(Boolean))).sort((a, b) => catRank(a) - catRank(b)));
   const inGroup = x => group === 'Todos' || (group === 'Favoritos' ? favs.includes(x.u) : x.d === group);
   if (!groups.includes(group) || !chans[ch] || !inGroup(chans[ch])) group = 'Todos';
   const num = new Map(chans.map((x, i) => [x.u, i])), rows = home ? 9 : 10;
